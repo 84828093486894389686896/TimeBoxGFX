@@ -53,7 +53,9 @@ class TimeboxGFX : public Adafruit_GFX {
 
   uint16_t lastPaletteSize() const { return _lastPalette; }
   uint16_t lastFrameBytes() const { return _lastBytes; }
-
+    static uint16_t color565(uint8_t r, uint8_t g, uint8_t b) {
+  return ((uint16_t)(r & 0xF8) << 8) | ((uint16_t)(g & 0xFC) << 3) | (b >> 3);
+}
 
   static void expand565(uint16_t c, uint8_t &r, uint8_t &g, uint8_t &b);
 
